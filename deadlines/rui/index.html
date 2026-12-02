@@ -18,7 +18,7 @@
     h1, h2, p { margin: 0; }
     h1 { font-size: 1.375rem; font-weight: 600; }
     h2 { font-size: 1rem; font-weight: 600; }
-    .sub, .program, .date, .detail { color: #65656b; font-size: .875rem; }
+    .sub, .program, .date { color: #65656b; font-size: .875rem; }
     .sub { margin: 4px 0 24px; }
     .message {
       margin-bottom: 24px;
@@ -45,7 +45,6 @@
     .date time { white-space: nowrap; }
     .date a { color: inherit; text-underline-offset: 3px; }
     .preferred { color: #28536b; font-weight: 600; }
-    .detail { grid-column: 1 / -1; margin-top: 2px; }
     @media (max-width: 36rem) {
       main { padding: 32px 20px 48px; }
       .item { grid-template-columns: 1fr; gap: 7px; }
@@ -57,7 +56,7 @@
   <main>
     <header>
       <h1>李卓然 · 推荐信截止时间</h1>
-      <p class="sub">给李瑞老师 · 共 3 封 · 2026 年 12 月 · 北京时间</p>
+      <p class="sub">给李瑞老师 · 共 3 封 · 2026 年 12 月 · 时刻均为北京时间</p>
     </header>
 
     <aside class="message" aria-label="给李瑞老师的留言">
@@ -65,18 +64,6 @@
     </aside>
 
     <div aria-label="三校推荐信时间表" role="region">
-      <section class="item" aria-labelledby="mit">
-        <div>
-          <h2 id="mit">MIT</h2>
-          <p class="program">EECS PhD</p>
-        </div>
-        <div class="timing">
-          <p class="countdown"></p>
-          <p class="date"><a href="https://oge.mit.edu/programs/electrical-engineering-and-computer-science/">申请截止</a>　<time class="deadline" datetime="2026-12-02T12:59:00+08:00">12 月 2 日（周三）12:59</time></p>
-        </div>
-        <p class="detail">EECS 在申请截止后即开始审核，推荐信可在截止后补交。</p>
-      </section>
-
       <section class="item" aria-labelledby="cmu">
         <div>
           <h2 id="cmu">CMU</h2>
@@ -99,6 +86,17 @@
           <p class="date"><a href="https://www.cs.stanford.edu/admissions-graduate-application-deadlines">学校截止</a>　<time class="deadline" datetime="2026-12-09T15:59:00+08:00">12 月 9 日（周三）15:59</time></p>
         </div>
       </section>
+
+      <section class="item" aria-labelledby="mit">
+        <div>
+          <h2 id="mit">MIT</h2>
+          <p class="program">EECS PhD</p>
+        </div>
+        <div class="timing">
+          <p class="countdown"></p>
+          <p class="date">推荐信截止　<time class="deadline" datetime="2026-12-15">12 月 15 日（周二）</time></p>
+        </div>
+      </section>
     </div>
   </main>
   <script>
@@ -117,13 +115,22 @@
 
     function updateCountdowns() {
       const now = Date.now();
+      const beijingDate = new Date(now + 8 * hour).toISOString().slice(0, 10);
       for (const item of document.querySelectorAll(".item")) {
-        const official = Date.parse(item.querySelector(".deadline").dateTime);
+        const deadline = item.querySelector(".deadline").dateTime;
+        const output = item.querySelector(".countdown");
+        if (!deadline.includes("T")) {
+          const daysLeft = (Date.parse(deadline) - Date.parse(beijingDate)) / day;
+          output.textContent = daysLeft > 0 ? "距推荐信截止日 " + daysLeft + " 天" : "";
+          if (daysLeft === 0) output.textContent = "今天是推荐信截止日";
+          output.classList.toggle("urgent", daysLeft >= 0 && daysLeft < 7);
+          continue;
+        }
+        const official = Date.parse(deadline);
         const requested = item.querySelector(".requested");
         const preferred = requested && Date.parse(requested.dateTime);
         const beforePreferred = preferred && now < preferred;
         const remaining = (beforePreferred ? preferred : official) - now;
-        const output = item.querySelector(".countdown");
         const officialLabel = item.querySelector(".date a").textContent;
         output.textContent = remaining <= 0
           ? officialLabel + "时间已过"
