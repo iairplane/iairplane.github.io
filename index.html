@@ -144,6 +144,11 @@
             <p><a href="#cats">CaTS: Code as Tactile Supervisor</a> is now on <strong>arXiv</strong>. From a single human demonstration, a robot agent writes stage-wise tactile supervisors and compiles them into a local program with <strong>zero foundation-model calls at run time</strong>. <a href="https://arxiv.org/abs/2611.38632" target="_blank" rel="external noopener">arXiv</a> · <a href="https://iairplane.github.io/tactile_agent_page/" target="_blank" rel="external noopener">Project</a></p>
           </div>
           <div class="news-item" data-type="paper">
+            <time datetime="2026-11-28">Nov 2026</time>
+            <span class="news-label news-label--paper">Release</span>
+            <p><a href="#roboh">RoboOH 2.0</a>, the OpenHarmony embodied-AI operating system developed under my <strong>NSFC undergraduate project</strong>, was released and <strong>open-sourced</strong> at the 2026 OpenHarmony Technical Conference in Nanjing. <a href="https://gitcode.com/org/openharmony-robot/discussions/5" target="_blank" rel="external noopener">Release notes</a> · <a href="https://gitcode.com/openharmony-robot" target="_blank" rel="external noopener">Code</a></p>
+          </div>
+          <div class="news-item" data-type="paper">
             <time datetime="2026-11">Nov 2026</time>
             <span class="news-label news-label--paper">Release</span>
             <p>We released <a href="#maniladder">ManiLadder</a>, a difficulty-calibrated manipulation benchmark with <strong>112 tasks</strong> across <strong>4 difficulty levels</strong> and <strong>8 task categories</strong>, with demonstrations and trained checkpoints. It has not yet been solved by Astra. <a href="https://maniladder-benchmark.github.io/" target="_blank" rel="external noopener">Website</a> · <a href="https://arxiv.org/abs/2611.16374" target="_blank" rel="external noopener">arXiv</a> · <a href="https://x.com/GChongkai/status/2123494067015459302" target="_blank" rel="external noopener">X</a></p>
@@ -230,6 +235,17 @@
               <h3>ManiLadder: Benchmarking robot manipulation through a categorized, multi-difficulty-level task ladder</h3>
               <p>What makes a manipulation task easy or hard? ManiLadder answers this systematically: <strong>112 simulated tasks</strong> in <strong>4 difficulty levels</strong> and <strong>8 task categories</strong>, where each level is set by the success rate of an imitation-learning policy under the same training budget. Every level spans grippers and dexterous hands, rigid and deformable objects, and single- and dual-arm settings. Each task ships with demonstrations and trained flow-matching, π<sub>0.5</sub> and Astra checkpoints, and the benchmark is <strong>not yet solved by Astra</strong>.</p>
               <p class="links"><a href="https://maniladder-benchmark.github.io/" target="_blank" rel="external noopener">Project page</a><a href="https://arxiv.org/abs/2611.16374" target="_blank" rel="external noopener">Paper</a><a href="https://github.com/HeegerGao/ManiLadder-Benchmark" target="_blank" rel="external noopener">Code</a><a href="https://huggingface.co/datasets/Linslab/ManiLadder_Dataset" target="_blank" rel="external noopener">Dataset</a><a href="https://maniladder-benchmark.github.io/videos/video_final.mp4" target="_blank" rel="external noopener">Video</a></p>
+            </div>
+          </article>
+
+          <article class="work-item" id="roboh">
+            <figure class="work-media">
+              <div class="venue-badges"><span class="venue-badge venue-badge--accepted">Open source · OpenHarmony</span></div><img src="assets/media/roboh-architecture.png" alt="RoboOH 2.0 architecture: embodied agents on top of the RoboMaestro runtime and RoboFrame embodiment abstraction, IBMW middleware with ROS 2, micro-ROS and LeRobot bridges, and OpenHarmony 6.1 LTS, serving humanoid, quadruped, wheeled, aerial and dual-arm robots." width="1430" height="799" loading="lazy" decoding="async"></figure>
+            <div class="work-copy">
+              <p class="work-meta">NSFC undergraduate project · Student PI</p>
+              <h3>RoboOH 2.0: An open-source embodied-AI operating system for OpenHarmony</h3>
+              <p>RoboOH 2.0 is a system-level foundation that connects high-level robot intelligence to diverse robot bodies. The <strong>RoboMaestro</strong> runtime schedules perception, decision, planning and control for embodied agents, while the <strong>RoboFrame</strong> abstraction layer hides hardware differences so algorithms transfer across robots. It bridges to <strong>ROS 2, micro-ROS and LeRobot</strong>, runs on OpenHarmony 6.1 LTS, and is being adapted to humanoid, quadruped, wheeled and aerial robots.</p>
+              <p class="links"><a href="https://gitcode.com/openharmony-robot" target="_blank" rel="external noopener">Code</a><a href="https://gitcode.com/org/openharmony-robot/discussions/5" target="_blank" rel="external noopener">Release notes</a><a href="https://gitcode.com/openharmony-robot/docs" target="_blank" rel="external noopener">Docs</a></p>
             </div>
           </article>
 
@@ -335,7 +351,7 @@
               <p class="exp-role">Undergraduate Researcher, IPADS</p>
               <dl class="exp-meta">
                 <dt>Advisors</dt><dd><a href="https://www.cs.sjtu.edu.cn/~gao-xf/" target="_blank" rel="external noopener">Xiaofeng Gao</a>, <a href="https://ipads.sjtu.edu.cn/pub/members/jinyu_gu" target="_blank" rel="external noopener">Jinyu Gu</a>, and <a href="https://ipads.sjtu.edu.cn/pub/members/haibo_chen" target="_blank" rel="external noopener">Haibo Chen</a></dd>
-                <dt>Projects</dt><dd><a href="#roboharness">RoboHarness</a>, <a href="#gkd-recruiter">GKD-Recruiter</a>, <a href="#drncs">DRNCS</a>, <a href="#sptp">SPTP</a>; Student PI of an NSFC undergraduate grant</dd>
+                <dt>Projects</dt><dd><a href="#roboharness">RoboHarness</a>, <a href="#gkd-recruiter">GKD-Recruiter</a>, <a href="#drncs">DRNCS</a>, <a href="#sptp">SPTP</a>; Student PI of an NSFC undergraduate grant (<a href="#roboh">RoboOH 2.0</a>)</dd>
               </dl>
             </div>
           </li>
